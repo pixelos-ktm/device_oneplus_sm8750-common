@@ -42,14 +42,18 @@ function configure_zram_parameters() {
 	# Zram disk - 75%
 	let zRamSizeMB="( $RamSizeGB * 1024 ) * 3 / 4"
 
-	# use MB avoid 32 bit overflow
-	if [ $zRamSizeMB -gt 6144 ]; then
-		let zRamSizeMB=6144
+	# Cap ZRAM at 12GB (9GB on 12GB RAM, 12GB on 16GB RAM)
+	if [ $zRamSizeMB -gt 12288 ]; then
+		let zRamSizeMB=12288
 	fi
 
-	# And enable lz4 zram compression for Go targets.
-	if [ "$low_ram" == "true" ]; then
-		echo lz4 > /sys/block/zram0/comp_algorithm
+	# Prefer zstd for higher compression ratio on SM8750; fall back to lz4 on Go targets
+	if [ -f /sys/block/zram0/comp_algorithm ]; then
+		if grep -q "zstd" /sys/block/zram0/comp_algorithm; then
+			echo zstd > /sys/block/zram0/comp_algorithm
+		elif [ "$low_ram" == "true" ]; then
+			echo lz4 > /sys/block/zram0/comp_algorithm
+		fi
 	fi
 
 	if [ -f /sys/block/zram0/disksize ]; then
@@ -81,13 +85,8 @@ function configure_read_ahead_kb_values() {
 	# /sys/block/dm-0/queue/read_ahead_kb to /sys/block/dm-10/queue/read_ahead_kb
 	# /sys/block/sda/queue/read_ahead_kb to /sys/block/sdh/queue/read_ahead_kb
 
-	# Set 128 for <= 4GB &
-	# set 512 for >= 5GB targets.
-	if [ $MemTotal -le 4194304 ]; then
-		ra_kb=128
-	else
-		ra_kb=512
-	fi
+	# Use 128KB read-ahead on modern UFS 4.0 + F2FS to avoid random I/O read amplification
+	ra_kb=128
 	if [ -f /sys/block/mmcblk0/bdi/read_ahead_kb ]; then
 		echo $ra_kb > /sys/block/mmcblk0/bdi/read_ahead_kb
 	fi
