@@ -362,13 +362,21 @@ PRODUCT_COPY_FILES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service-qti \
-    liboplus-uah-client
+    android.hardware.power-service.lineage-libperfmgr \
+    libqti-perfd-client
 
 PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/power/config/sun/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
+    $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
-$(call soong_config_set,qtipower,mode_ext_lib,power-ext-oplus)
+# SM8750 has no DRM idle_state node, so InteractionHandler falls back to a
+# timed INTERACTION hold. Cap hold to 200ms (tap) / 800ms (fling) instead of
+# Pixel's 1400-5650ms defaults to avoid keeping Oryon boosted after every tap.
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.powerhal.interaction.min=200 \
+    vendor.powerhal.interaction.max=800 \
+    vendor.powerhal.interaction.offset=100
+
+$(call soong_config_set,power_libperfmgr,mode_extension_lib,//hardware/oplus:power-ext-oplus)
 
 # QSPA
 PRODUCT_PACKAGES += \
@@ -410,7 +418,11 @@ PRODUCT_SHIPPING_API_LEVEL := 35
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/oplus
+    hardware/google/interfaces \
+    hardware/google/pixel \
+    hardware/lineage/interfaces/power-libperfmgr \
+    hardware/oplus \
+    hardware/qcom-caf/common/libqti-perfd-client
 
 # Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
