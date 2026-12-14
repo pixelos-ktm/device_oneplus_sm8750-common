@@ -1,0 +1,39 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_defaults {
+    name: "android.hardware.health-service.oplus-defaults",
+    relative_install_path: "hw",
+    vintf_fragments: ["android.hardware.health-service.oplus.xml"],
+    defaults: [
+        "libhealth_aidl_impl_user",
+    ],
+    static_libs: [
+        "libhealth_aidl_impl",
+    ],
+    srcs: [
+        "main.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.health-service.oplus",
+    vendor: true,
+    defaults: ["android.hardware.health-service.oplus-defaults"],
+    init_rc: ["android.hardware.health-service.oplus.rc"],
+    overrides: ["charger"],
+}
+
+cc_binary {
+    name: "android.hardware.health-service.oplus_recovery",
+    recovery: true,
+    defaults: ["android.hardware.health-service.oplus-defaults"],
+    init_rc: ["android.hardware.health-service.oplus_recovery.rc"],
+    overrides: ["charger.recovery"],
+}
