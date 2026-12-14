@@ -1,3 +1,11 @@
+# ART / dex2oat concurrency tuned for SM8750 6+2 Oryon
+dalvik.vm.dex2oat-threads=6
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.boot-dex2oat-threads=8
+dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5,6,7
+dalvik.vm.background-dex2oat-threads=4
+dalvik.vm.background-dex2oat-cpu-set=0,1,4,5
+
 # Audio
 af.fast_track_multiplier=1
 audio.deep_buffer.media=true

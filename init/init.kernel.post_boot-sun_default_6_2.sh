@@ -173,9 +173,9 @@ fi
 # Reset the RT boost, which is 1024 (max) by default.
 echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
-# cpuset parameters
-echo 0-5 > /dev/cpuset/background/cpus
-echo 0-5 > /dev/cpuset/system-background/cpus
+# cpuset parameters (aligned with core_ctl not_preferred on cpu2-3)
+echo 0-1 > /dev/cpuset/background/cpus
+echo 0-1,4-5 > /dev/cpuset/system-background/cpus
 
 
 # configure bus-dcvs
