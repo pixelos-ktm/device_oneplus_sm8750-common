@@ -31,6 +31,17 @@
 #=============================================================================
 
 function configure_zram_parameters() {
+	# Defer ZRAM setup to Android 17 mmd (mmd_setup) when enabled via mmd_shared_prop
+	if [ "$(getprop mmd.zram.enabled)" == "true" ]; then
+		if [ -e /sys/kernel/slab/zs_handle ]; then
+			echo 0 > /sys/kernel/slab/zs_handle/store_user
+		fi
+		if [ -e /sys/kernel/slab/zspage ]; then
+			echo 0 > /sys/kernel/slab/zspage/store_user
+		fi
+		return
+	fi
+
 	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
 	MemTotal=${MemTotalStr:16:8}
 
@@ -105,6 +116,14 @@ function configure_thp()
 	## Goal is to allow all allocations to use THP whilst minimizing allocaiton delays
 	# Allow all eligibe page faults to use THP
 	echo always > /sys/kernel/mm/transparent_hugepage/enabled
+	# Enable ARM64 contpte-aligned 64kB mTHP (and 16kB madvise) while keeping
+	# defrag=never and shrink_underused=1 for 16KB-class TLB gains on 4KB kernel
+	if [ -f /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled ]; then
+		echo always > /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled
+	fi
+	if [ -f /sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled ]; then
+		echo madvise > /sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled
+	fi
 	# Prevent page faults on THP-elgible VMAs from causing reclaim or compaction
 	echo never > /sys/kernel/mm/transparent_hugepage/defrag
 

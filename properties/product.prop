@@ -1,3 +1,17 @@
+# Android 17 Memory Management Daemon (mmd): ZRAM (pure zstd, 75%) + capped Writeback
+mmd.zram.enabled=true
+mmd.zram.comp_algorithm=zstd
+mmd.zram.size=75%
+mmd.zram.device_priority=32758
+mmd.zram.writeback.enabled=true
+mmd.zram.writeback.device_size=2147483648
+mmd.zram.writeback.limit.enabled=true
+mmd.zram.writeback.max_bytes_per_day=1073741824
+mmd.zram.writeback.min_free_space_mib=2048
+mmd.zram.writeback.idle.enabled=true
+mmd.zram.writeback.huge_idle.enabled=false
+mmd.zram.recompression.enabled=false
+
 # ART / dex2oat concurrency tuned for SM8750 6+2 Oryon
 dalvik.vm.dex2oat-threads=6
 dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
