@@ -1,0 +1,3 @@
+# Allow offline charger mode (charger_vendor) to read /sys/class/oplus_chg/battery/battery_soh
+allow charger_vendor vendor_sysfs_usb_supply:dir search;
+allow charger_vendor vendor_sysfs_usb_supply:{ file lnk_file } r_file_perms;
