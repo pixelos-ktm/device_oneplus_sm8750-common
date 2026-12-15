@@ -13,6 +13,16 @@ mmd.zram.writeback.min_free_space_mib=2048
 mmd.zram.writeback.idle.enabled=true
 mmd.zram.writeback.huge_idle.enabled=false
 
+# LMKD PSI calibration for 12GB/16GB RAM + 75% mmd ZRAM
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+ro.lmk.swap_free_low_percentage=10
+ro.lmk.swap_util_max=90
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+
 # ART / dex2oat concurrency tuned for SM8750 6+2 Oryon
 dalvik.vm.dex2oat-threads=6
 dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5

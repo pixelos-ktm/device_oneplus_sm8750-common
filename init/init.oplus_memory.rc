@@ -1,0 +1,13 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on property:sys.boot_completed=1
+    # MGLRU working-set thrashing protection window (1000ms, Pixel baseline)
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+
+    # Protect core system daemons (/sys/fs/cgroup/system: surfaceflinger,
+    # system_server, etc.) with a conservative 384 MiB cgroup v2 memory.min
+    # hard floor (~3.2% of 12 GiB / ~2.4% of 16 GiB RAM)
+    write /sys/fs/cgroup/system/memory.min 402653184
