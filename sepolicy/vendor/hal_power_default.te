@@ -1,3 +1,13 @@
+typeattribute hal_power_default mlstrustedsubject;
+
 rw_dir_file(hal_power_default, proc_sched)
 rw_dir_file(hal_power_default, vendor_sysfs_devfreq)
 rw_dir_file(hal_power_default, vendor_sysfs_kgsl)
+
+# ADPF sched_setattr(uclamp) & CPU stat permissions (aligned with Pixel power-libperfmgr)
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default surfaceflinger:process setsched;
+allow hal_power_default hal_graphics_composer_default:process setsched;
+allow hal_power_default system_server:process setsched;
+allow hal_power_default proc_stat:file r_file_perms;

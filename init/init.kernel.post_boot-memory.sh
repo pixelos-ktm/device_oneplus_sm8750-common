@@ -31,8 +31,10 @@
 #=============================================================================
 
 function configure_zram_parameters() {
-	# Defer ZRAM setup to Android 17 mmd (mmd_setup) when enabled via mmd_shared_prop
-	if [ "$(getprop mmd.zram.enabled)" == "true" ]; then
+	# Defer ZRAM setup to Android 17 mmd (mmd_setup) when enabled.
+	# Check vendor-owned ro.vendor.zram.mmd because vendor_qti_init_shell
+	# cannot read system mmd_shared_prop (mmd.zram.enabled).
+	if [ "$(getprop ro.vendor.zram.mmd)" == "true" ]; then
 		if [ -e /sys/kernel/slab/zs_handle ]; then
 			echo 0 > /sys/kernel/slab/zs_handle/store_user
 		fi

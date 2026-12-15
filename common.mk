@@ -385,6 +385,7 @@ PRODUCT_COPY_FILES += \
 # Pixel's 1400-5650ms defaults to avoid keeping Oryon boosted after every tap.
 PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.powerhal.disable=0 \
+    ro.vendor.zram.mmd=true \
     vendor.powerhal.interaction.min=200 \
     vendor.powerhal.interaction.max=800 \
     vendor.powerhal.interaction.offset=100
