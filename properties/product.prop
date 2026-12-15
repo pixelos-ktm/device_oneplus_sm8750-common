@@ -23,7 +23,9 @@ ro.lmk.swap_util_max=90
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
 
-# ART / dex2oat concurrency tuned for SM8750 6+2 Oryon
+# ART / dex2oat concurrency & ISA features tuned for SM8750 6+2 Oryon
+# AOSP FromVariant("oryon") omits crc/lse/fp16/dotprod; runtime detects them via HWCAP
+dalvik.vm.isa.arm64.features=runtime
 dalvik.vm.dex2oat-threads=6
 dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
 dalvik.vm.boot-dex2oat-threads=8
