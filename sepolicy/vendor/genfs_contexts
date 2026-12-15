@@ -1,2 +1,5 @@
 # WALT sysctl nodes
 genfscon proc /sys/walt u:object_r:proc_sched:s0
+
+# MGLRU working-set thrashing protection window (min_ttl_ms)
+genfscon sysfs /kernel/mm/lru_gen/min_ttl_ms u:object_r:sysfs_lru_gen_enabled:s0
