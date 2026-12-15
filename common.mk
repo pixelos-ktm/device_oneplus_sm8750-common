@@ -384,6 +384,7 @@ PRODUCT_COPY_FILES += \
 # timed INTERACTION hold. Cap hold to 200ms (tap) / 800ms (fling) instead of
 # Pixel's 1400-5650ms defaults to avoid keeping Oryon boosted after every tap.
 PRODUCT_VENDOR_PROPERTIES += \
+    persist.vendor.powerhal.disable=0 \
     vendor.powerhal.interaction.min=200 \
     vendor.powerhal.interaction.max=800 \
     vendor.powerhal.interaction.offset=100
