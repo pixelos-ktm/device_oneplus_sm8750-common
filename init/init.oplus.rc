@@ -26,7 +26,10 @@ on property:ro.boot.prjname=*
 
 # Arm libperfmgr only once QTI post-boot tuning has finished so it is the
 # last writer on shared WALT/cluster/LLCC nodes instead of racing boot_completed.
-on property:vendor.post_boot.parsed=1
+# Users who prefer third-party global schedulers (e.g. Scene/Uperf) can set
+# persist.vendor.powerhal.disable=1 and reboot to yield libperfmgr node control
+# while keeping PowerExt (DT2W) running cleanly.
+on property:vendor.post_boot.parsed=1 && property:persist.vendor.powerhal.disable=0
     setprop vendor.powerhal.init 1
 
 on property:sys.boot_completed=1
