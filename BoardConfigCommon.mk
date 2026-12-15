@@ -27,8 +27,11 @@ AB_OTA_PARTITIONS += \
     vendor_dlkm
 
 # Architecture
+# Keep armv8-2a-dotprod (no PAC/BTI in bionic) because closed-source vendor
+# blob /vendor/bin/nrmodeswitcher triggers PAC Exception 0x1c under armv8-7a.
+# Keep Oryon CPU tuning + runtime ART HWCAP (dalvik.vm.isa.arm64.features=runtime).
 TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv8-7a
+TARGET_ARCH_VARIANT := armv8-2a-dotprod
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := oryon
 TARGET_CPU_VARIANT_RUNTIME := oryon
