@@ -98,6 +98,10 @@ BOARD_KERNEL_IMAGE_NAME := Image
 
 TARGET_KERNEL_SOURCE := kernel/oneplus/sm8750
 
+# Upstream BoardConfigKernel.mk looks under gki/aarch64/afdo/kernel.afdo,
+# whereas our GKI 6.6 tree stores the Google profile under android/gki/aarch64/afdo/.
+TARGET_KERNEL_CLANG_AUTOFDO_PROFILE := $(TARGET_KERNEL_SOURCE)/android/gki/aarch64/afdo/kernel.afdo
+
 TARGET_KERNEL_ADDITIONAL_FLAGS := CONFIG_OPLUS_DEVICE_DTBS=y
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
